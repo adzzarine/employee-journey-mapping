@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Experience Storyboard | From Day 0 to Alumni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .stage-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .stage-header {
+            padding: 40px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-bottom: 3px solid #667eea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-number {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #667eea;
+            margin-bottom: 12px;
+        }
+
+        .stage-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .emotion-display {
+            display: inline-block;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            margin-top: 12px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.15);
+        }
+
+        .stage-content {
+            padding: 40px;
+        }
+
+        .section-divider {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .section-divider {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pov-section {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e8ff 100%);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 5px solid #667eea;
+        }
+
+        .pov-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pov-content {
+            color: #374151;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .thought-bubble {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border-left: 4px solid #764ba2;
+            font-style: italic;
+            color: #6b21a8;
+            font-size: 14px;
+        }
+
+        .experience-section {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            margin: 12px 0;
+        }
+
+        .experience-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .experience-text {
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .touchpoint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .touchpoint-card {
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid #e5e7eb;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .touchpoint-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .touchpoint-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .touchpoint-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .automation-layer {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 5px solid #22c55e;
+            margin-bottom: 40px;
+        }
+
+        .automation-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #15803d;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ── Automation filter bar ── */
+        .auto-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .auto-filter-btn {
+            padding: 5px 14px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            color: #374151;
+        }
+
+        .auto-filter-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
+        .auto-filter-btn.all-btn           { border-color: #667eea; color: #667eea; }
+        .auto-filter-btn.all-btn.active    { background: #667eea; color: white; }
+
+        .auto-filter-btn[data-cat="system"]       { border-color: #6366f1; color: #4338ca; }
+        .auto-filter-btn[data-cat="system"].active { background: #6366f1; color: white; }
+
+        .auto-filter-btn[data-cat="notification"]       { border-color: #f59e0b; color: #b45309; }
+        .auto-filter-btn[data-cat="notification"].active { background: #f59e0b; color: white; }
+
+        .auto-filter-btn[data-cat="document"]       { border-color: #3b82f6; color: #1d4ed8; }
+        .auto-filter-btn[data-cat="document"].active { background: #3b82f6; color: white; }
+
+        .auto-filter-btn[data-cat="workflow"]       { border-color: #22c55e; color: #15803d; }
+        .auto-filter-btn[data-cat="workflow"].active { background: #22c55e; color: white; }
+
+        .auto-filter-btn[data-cat="data"]       { border-color: #ec4899; color: #9d174d; }
+        .auto-filter-btn[data-cat="data"].active { background: #ec4899; color: white; }
+
+        .auto-filter-btn[data-cat="ai"]       { border-color: #8b5cf6; color: #6d28d9; }
+        .auto-filter-btn[data-cat="ai"].active { background: #8b5cf6; color: white; }
+
+        /* ── Automation items ── */
+        .automation-item {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin: 8px 0;
+            border-left: 3px solid #22c55e;
+            font-size: 14px;
+            color: #374151;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .automation-item.hidden-auto {
+            display: none;
+        }
+
+        .auto-cat-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .auto-cat-badge.system       { background: #e0e7ff; color: #4338ca; }
+        .auto-cat-badge.notification { background: #fef3c7; color: #b45309; }
+        .auto-cat-badge.document     { background: #dbeafe; color: #1d4ed8; }
+        .auto-cat-badge.workflow     { background: #dcfce7; color: #15803d; }
+        .auto-cat-badge.data         { background: #fce7f3; color: #9d174d; }
+        .auto-cat-badge.ai           { background: #ede9fe; color: #6d28d9; }
+
+        .auto-item-body { display: flex; flex-direction: column; gap: 4px; }
+        .auto-item-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+        .human-layer {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 5px solid #f59e0b;
+            margin-bottom: 40px;
+        }
+
+        .human-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #b45309;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .message-from {
+            font-size: 12px;
+            font-weight: 700;
+            color: #b45309;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .message-content {
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .outcome-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 5px solid #059669;
+            margin-top: 40px;
+        }
+
+        .outcome-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #047857;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .outcome-text {
+            color: #374151;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .emotion-meter {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .emotion-bar {
+            flex: 1;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .emotion-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            z-index: 1000;
+        }
+
+        .stage-nav {
+            position: sticky;
+            top: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            z-index: 100;
+        }
+
+        .nav-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #667eea;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .stage-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+        }
+
+        .stage-btn {
+            padding: 8px 12px;
+            background: #f3f4f6;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stage-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .stage-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .hero-section {
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .section-divider {
+                grid-template-columns: 1fr;
+            }
+
+            .stage-title {
+                font-size: 24px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .stage-header {
+                padding: 24px;
+            }
+
+            .stage-content {
+                padding: 24px;
+            }
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .interaction-icon {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #f0f4ff;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 6px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #9ca3af;
+        }
+
+        .modal-close:hover {
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-gradient">
+        <div class="hero-section">
+            <h1 class="hero-title">The Employee Journey</h1>
+            <p class="hero-subtitle">Experienced Through Employee Eyes</p>
+            <p class="hero-description">
+                From the moment an offer arrives to becoming a valued alumni member, experience the employee journey as they experience it. 
+                See their thoughts, feel their emotions, and understand how Paraverse, GENTA, and human connection combine to create a seamless, 
+                personal experience at every stage.
+            </p>
+            <div class="quick-stats">
+                <div class="stat-box">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Critical Lifecycle Stages</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">HR Requests Automated</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 py-16">
+        <!-- Stage Navigation -->
+        <div class="stage-nav">
+            <div class="nav-title">Jump to stage</div>
+            <div class="stage-buttons">
+                <button class="stage-btn active" onclick="jumpToStage(0)">1. Offer</button>
+                <button class="stage-btn" onclick="jumpToStage(1)">2. Pre-Onboard</button>
+                <button class="stage-btn" onclick="jumpToStage(2)">3. Day 1</button>
+                <button class="stage-btn" onclick="jumpToStage(3)">4. 90 Days</button>
+                <button class="stage-btn" onclick="jumpToStage(4)">5. Daily Work</button>
+                <button class="stage-btn" onclick="jumpToStage(5)">6. Learning</button>
+                <button class="stage-btn" onclick="jumpToStage(6)">7. Career</button>
+                <button class="stage-btn" onclick="jumpToStage(7)">8. Life Events</button>
+                <button class="stage-btn" onclick="jumpToStage(8)">9. Recognition</button>
+                <button class="stage-btn" onclick="jumpToStage(9)">10. Resign</button>
+                <button class="stage-btn" onclick="jumpToStage(10)">11. Retire</button>
+                <button class="stage-btn" onclick="jumpToStage(11)">12. Alumni</button>
+            </div>
+        </div>
+
+        <!-- STAGE 1: OFFER & ACCEPTANCE -->
+        <div class="stage-container" id="stage-0">
+            <div class="stage-header">
+                <div class="stage-number">Stage 1 of 12</div>
+                <h2 class="stage-title">Offer & Acceptance</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">The moment of decision</p>
+                <div class="emotion-display">😄 Excited, honored, thoughtful</div>
+            </div>
+
+            <div class="stage-content">
+                <!-- Employee POV -->
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>The email arrives. You're holding your breath. You open it, and there it is—the offer letter with your new title, your compensation, the role you've been thinking about non-stop.</p>
+                                
+                                <div class="thought-bubble">
+                                    "This is real. I'm actually going to do this. New chapter. New team. Am I ready? Yes. I'm ready."
+                                </div>
+
+                                <p>But there are so many questions. What's the benefits package actually like? When do I start? What should I expect? You want answers fast, but you also want clarity before you commit.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Professional offer letter (PDF)<br>
+                                        • Paraverse platform access link<br>
+                                        • Personalized welcome message from Recruiting<br>
+                                        • Easy-to-understand offer summary with key details highlighted
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You log into Paraverse for the first time. It's clean, intuitive. You immediately see your offer summary, benefits overview, and quick Q&A about common questions. GENTA pops up with a friendly greeting, ready to answer anything about compensation, start date, or next steps.</p>
+
+                                <div class="thought-bubble">
+                                    "Wow, I can just ask questions and get instant answers? This is really smooth. They actually have their act together."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📧</div>
+                                    <div class="touchpoint-name">Email Offer</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📱</div>
+                                    <div class="touchpoint-name">Paraverse Portal</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA AI</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Recruiter</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">✍️</div>
+                                    <div class="touchpoint-name">E-Signature</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📋</div>
+                                    <div class="touchpoint-name">Compliance Docs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Automation -->
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Paraverse account is auto-created with role-based content</div>
+                    <div class="automation-item">Background check workflow is automatically triggered</div>
+                    <div class="automation-item">Benefits eligibility is assessed and communicated automatically</div>
+                    <div class="automation-item">I-9 and tax documents are requested via automated workflow</div>
+                    <div class="automation-item">Start date is confirmed and calendar hold placed in systems</div>
+                    <div class="automation-item">Pre-onboarding sequence is activated (begins in 6-8 weeks)</div>
+                    <div class="automation-item">GENTA is trained on candidate's profile, role, and FAQs</div>
+                </div>
+
+                <!-- Human Interaction -->
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">📧 Recruiter (personalized email)</div>
+                        <div class="message-content">
+                            "Welcome to [Company]! 🎉 We're thrilled you're joining us. I've set up your Paraverse account so you can start exploring. 
+                            You'll find the offer summary, benefits guide, and FAQs all in one place. Have questions? Just ask GENTA or reply to me directly. 
+                            Can't wait to see you on [Start Date]!"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Future Manager (phone call or video)</div>
+                        <div class="message-content">
+                            "I wanted to personally reach out and welcome you to the team. I'm excited about what you'll bring to [Team]. 
+                            I've sent you a few things to look at before we chat more—nothing heavy, just some context about what we're working on. 
+                            Looking forward to working with you!"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outcome -->
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Welcomed, informed, and confident about their decision. The company feels organized and genuinely excited to have them. 
+                        No confusion, no back-and-forth—just a smooth, personalized welcome.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "This company has their act together. They care about the experience. I made the right choice."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😄</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 90%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Excitement: 90%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 2: PRE-ONBOARDING -->
+        <div class="stage-container" id="stage-1">
+            <div class="stage-header">
+                <div class="stage-number">Stage 2 of 12</div>
+                <h2 class="stage-title">Pre-Onboarding</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Getting ready, staying excited</p>
+                <div class="emotion-display">📚 Curious, preparing, slightly nervous</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>It's 4 weeks before your first day. You're excited but also antsy. Will they send me a laptop? When? Where should I work on day one? What's the culture actually like?</p>
+
+                                <div class="thought-bubble">
+                                    "I want to be prepared. I don't want to show up and not know what I'm doing. How can I get ahead?"
+                                </div>
+
+                                <p>One morning, you get a notification from Paraverse. There's a personalized pre-onboarding plan waiting for you. It's not overwhelming—just the right amount of information broken into small, digestible pieces.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Paraverse pre-onboarding dashboard with countdown to day 1<br>
+                                        • Welcome video from CEO (2 mins, authentic)<br>
+                                        • Department/team intro videos<br>
+                                        • Benefits enrollment interactive guide<br>
+                                        • IT equipment tracking (laptop shipping date, delivery confirmation)<br>
+                                        • Pre-onboarding learning modules (culture, values, role fundamentals)<br>
+                                        • GENTA: "Hi! Ready to get ready?" with helpful suggestions
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You find yourself spending 15 minutes a day on this. It's engaging. You're learning about people you'll work with. You're getting familiar with the values. You're not stressed—you're excited.</p>
+
+                                <div class="thought-bubble">
+                                    "Oh, she's on my team! That's cool. And they actually care about work-life balance—I can see it in these videos. This feels like a good fit."
+                                </div>
+
+                                <p>GENTA asks if you need anything. You ask about parking, health insurance details, whether you can work from home sometimes. Answers come immediately. No waiting for emails.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📱</div>
+                                    <div class="touchpoint-name">Paraverse Prep</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🎬</div>
+                                    <div class="touchpoint-name">Welcome Videos</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Support</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💻</div>
+                                    <div class="touchpoint-name">IT Tracking</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🏥</div>
+                                    <div class="touchpoint-name">Benefits Portal</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📚</div>
+                                    <div class="touchpoint-name">Learning Path</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">IT equipment is ordered automatically based on role and department</div>
+                    <div class="automation-item">Equipment shipping status is tracked and synced with Paraverse</div>
+                    <div class="automation-item">Pre-onboarding content is personalized by role, department, and location</div>
+                    <div class="automation-item">Benefits enrollment deadline reminders are sent automatically</div>
+                    <div class="automation-item">Welcome workflows notify manager, team, and facilities</div>
+                    <div class="automation-item">Office/desk is automatically assigned and reserved</div>
+                    <div class="automation-item">Background check status is tracked and updated automatically</div>
+                    <div class="automation-item">Learning modules are auto-assigned based on onboarding plan</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (video message)</div>
+                        <div class="message-content">
+                            "Hi! I'm so excited you're joining us. I wanted to send a quick note while you're getting ready. 
+                            The team is buzzing about your arrival. We have some cool projects lined up for your first few weeks. 
+                            No pressure though—you'll have time to ramp up. See you soon!"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👋 Your Future Buddy (welcome message)</div>
+                        <div class="message-content">
+                            "Hey! I'm [Buddy's Name], and I'll be your buddy for your first month. Excited to meet you! 
+                            Feel free to reach out anytime if you have questions—about work, the city, where to grab lunch, whatever. 
+                            See you on day 1 ☀️"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">📧 HR Team (1 week before)</div>
+                        <div class="message-content">
+                            "One week to go! Your laptop ships this week and should arrive by [Date]. Here's your check-in checklist: 
+                            ✅ Benefits enrolled ✅ Tax forms completed ✅ You've watched the welcome video. You're all set! 
+                            Looking forward to welcoming you next week."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Prepared, informed, and genuinely welcomed. They've learned about the culture without feeling overwhelmed. 
+                        Their equipment is on the way, and they know exactly when to expect it.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "I can't wait to start. I feel like I already know some people. This is the right move."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😊</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 85%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Confidence: 85%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 3: FIRST DAY EXPERIENCE -->
+        <div class="stage-container" id="stage-2">
+            <div class="stage-header">
+                <div class="stage-number">Stage 3 of 12</div>
+                <h2 class="stage-title">First Day Experience</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">From nervous to energized</p>
+                <div class="emotion-display">⚡ Nervous, excited, overwhelmed (in a good way)</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>6:47 AM. You're awake before your alarm. First day jitters. What should you wear? Where should you go first? How early is too early?</p>
+
+                                <div class="thought-bubble">
+                                    "Okay, breathe. You prepared for this. You've got this. Just show up and be yourself."
+                                </div>
+
+                                <p>Before you even leave home, you open Paraverse on your phone. Your personalized day itinerary is right there. Time to arrive. Where to park. Who to meet first. How to access the building. It's like having a friend who knows the place showing you around.</p>
+
+                                <p>You arrive. Security waves you through—they know you're coming. Your name is on the list. Already, there's a sense of "we were expecting you. You belong here."</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Paraverse mobile itinerary (turn by turn)<br>
+                                        • Your desk/workspace is already set up with a welcome card<br>
+                                        • Laptop is waiting with a personalized setup note<br>
+                                        • "Welcome to [Company]" printed materials at your desk<br>
+                                        • Your manager appears within minutes for an actual welcome<br>
+                                        • Quick office tour (bathroom, cafeteria, exits, culture)<br>
+                                        • Team comes by to say hi<br>
+                                        • Lunch with your buddy and a few team members<br>
+                                        • Welcome gift from company (thoughtful, not cheesy)
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">By 10 AM, you're connected to systems. Your laptop works. Your badge opens doors. GENTA on your phone sends you little check-ins: "How's day 1 going? Need anything?" It feels like someone cares about how you're actually doing.</p>
+
+                                <div class="thought-bubble">
+                                    "Everyone is so nice. They seem genuinely happy I'm here. I'm not just a body filling a role—they wanted me specifically. This is amazing."
+                                </div>
+
+                                <p>By day's end, you're tired but energized. You know where things are. You've met your team. Your manager checked in multiple times. You feel oriented. You belong.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📱</div>
+                                    <div class="touchpoint-name">Paraverse Itinerary</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🏢</div>
+                                    <div class="touchpoint-name">Office Space</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💻</div>
+                                    <div class="touchpoint-name">Laptop Setup</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager Welcome</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👥</div>
+                                    <div class="touchpoint-name">Team Intros</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Check-in</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Security system is updated—badge access automatically enabled</div>
+                    <div class="automation-item">IT provisioning completes—laptop configured, accounts activated, software installed</div>
+                    <div class="automation-item">Network access, email, collaboration tools all auto-configured</div>
+                    <div class="automation-item">Welcome email sent to team and leadership (no manual coordination needed)</div>
+                    <div class="automation-item">Facilities notified of arrival—workspace verified and cleaned</div>
+                    <div class="automation-item">Day 1 itinerary dynamically created based on location and role</div>
+                    <div class="automation-item">Manager is sent 30-min and 3-hour check-in reminders</div>
+                    <div class="automation-item">Lunch reservation is auto-booked at cafeteria or nearby restaurant</div>
+                    <div class="automation-item">GENTA is deployed with Day 1 context (building layout, key people, parking, etc.)</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (in person, first thing)</div>
+                        <div class="message-content">
+                            "Good morning! Welcome! I'm so glad you're here. Let me grab your badge and take you around. 
+                            Don't worry about learning everything today—just relax and get oriented. Any questions, just ask."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👋 Team Members (walk by throughout day)</div>
+                        <div class="message-content">
+                            "Welcome aboard! So excited to have you on the team. Let's grab coffee next week and I'll tell you all the good spots around here."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">🤖 GENTA (proactive check-in at 3 PM)</div>
+                        <div class="message-content">
+                            "Hey! How's your first day going? You're doing great! Just wanted to check in. 
+                            Do you need help with anything? Parking? WiFi? Where to grab coffee? I'm here. 😊"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (at end of day)</div>
+                        <div class="message-content">
+                            "Great job today. You fit right in. Go get some rest—you've earned it. 
+                            Tomorrow we'll dive into some real work, but today was all about getting comfortable. You crushed it."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Welcomed, oriented, confident, and like they belong. Not lost. Not confused. 
+                        The company clearly cares about making them successful from day one.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "I made the right choice. These are good people. I can't wait to get started. 
+                        This company actually has their onboarding process figured out."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😊</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 88%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Belonging: 88%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 4: FIRST 90 DAYS -->
+        <div class="stage-container" id="stage-3">
+            <div class="stage-header">
+                <div class="stage-number">Stage 4 of 12</div>
+                <h2 class="stage-title">First 90 Days</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Ramping up, proving yourself</p>
+                <div class="emotion-display">🚀 Learning, growing, proving yourself</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>Week 1 was amazing, but now the real work starts. You're drinking from the firehose. There's so much to learn. 
+                                You want to make a good impression. You're wondering: "Am I catching on fast enough? Is this normal?"</p>
+
+                                <div class="thought-bubble">
+                                    "There's so much I don't know. But that's okay—everyone told me I'd feel like this. I just need to keep asking questions 
+                                    and learning. Focus on what you can control."
+                                </div>
+
+                                <p>Your manager sets up your first 1:1 and lays out a simple framework: Week 1-3 is learning. Week 4-6 is contributing. 
+                                Week 7-12 is leading small things. It gives you a roadmap.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Paraverse shows your personalized learning plan<br>
+                                        • Role-specific training modules (bite-sized, in-the-moment)<br>
+                                        • 30-60-90 day goals dashboard (visible progress)<br>
+                                        • Regular 1:1 check-ins scheduled with manager<br>
+                                        • Peer mentor assigned for technical questions<br>
+                                        • Progress tracker: "You've completed 12 of 20 modules"<br>
+                                        • GENTA as your learning buddy: "Based on your role, I recommend..."<br>
+                                        • Feedback loops: manager gives you encouraging feedback early, often
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">Week 3, you feel like you're getting it. Week 6, you lead your first project. Week 10, 
+                                you already feel like part of the team. Your manager has given you consistent feedback. GENTA has helped you find resources 
+                                when you had questions.</p>
+
+                                <div class="thought-bubble">
+                                    "I'm getting it. I'm productive. I'm not the new person anymore—I'm starting to feel like a real team member. 
+                                    This place invests in people."
+                                </div>
+
+                                <p>At day 90, your manager sits down with you and says, "You've done a great job ramping up. You're going to be valuable 
+                                to this team. Let's talk about what's next." Not an evaluation. A partnership conversation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📚</div>
+                                    <div class="touchpoint-name">Learning Modules</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager 1:1s</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👥</div>
+                                    <div class="touchpoint-name">Peer Mentor</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📊</div>
+                                    <div class="touchpoint-name">Progress Tracker</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Learning</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📱</div>
+                                    <div class="touchpoint-name">Paraverse Dashboard</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Learning path is automatically created based on role and skill gaps</div>
+                    <div class="automation-item">90-day plan is generated from templates and auto-shared with manager</div>
+                    <div class="automation-item">Biweekly check-in reminders sent to manager (ensures touchpoints happen)</div>
+                    <div class="automation-item">Peer mentor is matched based on skill, location, and availability</div>
+                    <div class="automation-item">Progress tracker updates automatically as modules are completed</div>
+                    <div class="automation-item">GENTA tracks employee's learning questions and recommends resources</div>
+                    <div class="automation-item">Feedback requests are auto-sent at 30, 60, and 90 days</div>
+                    <div class="automation-item">Manager is reminded to give constructive, encouraging feedback</div>
+                    <div class="automation-item">Day 90 review meeting is scheduled automatically with context prepared</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (Day 1 of employment)</div>
+                        <div class="message-content">
+                            "Let me walk you through your first 90 days. Here's how I see it: 
+                            First month, absorb and learn. You'll feel like you don't know anything—that's normal. 
+                            Second month, start contributing. Third month, lead something. Sound good?"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👥 Peer Mentor (Week 2)</div>
+                        <div class="message-content">
+                            "Hey! I've been assigned as your mentor. I'm excited to help you get up to speed. 
+                            Don't hesitate to ask me questions—literally anything. That's what I'm here for. Grab lunch?"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (Week 4 check-in)</div>
+                        <div class="message-content">
+                            "You're doing great. You're asking good questions and you're learning quickly. 
+                            Keep that up. I'm seeing you contribute more already. You're on track."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (Day 90 review)</div>
+                        <div class="message-content">
+                            "You've crushed your first 90 days. You came in ready to learn, you've contributed solid work, 
+                            and the team already sees you as a real member. I'm genuinely excited about your future here. 
+                            Let's talk about what you want to focus on next."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Capable, supported, and confident in their role. They've ramped up successfully. 
+                        They have a clear path forward. The company invested in their success, and it paid off.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "I belong here. I'm good at this. I can grow here. This company actually cares about developing people."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😄</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 87%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Confidence: 87%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 5: DAILY WORK LIFE -->
+        <div class="stage-container" id="stage-4">
+            <div class="stage-header">
+                <div class="stage-number">Stage 5 of 12</div>
+                <h2 class="stage-title">Daily Work Life</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Productive, supported, frictionless</p>
+                <div class="emotion-display">⚙️ Efficient, supported, focused</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>Months 4-24 of employment. This is life. You're productive. You have real work to do. 
+                                But inevitably, HR stuff comes up. You need to take time off. You have an expense to submit. 
+                                Your paycheck looks wrong. You need a policy clarification.</p>
+
+                                <div class="thought-bubble">
+                                    "I just need these HR things to not take forever. Can't I just ask a question and get an answer? 
+                                    Why does everything have to be so complicated?"
+                                </div>
+
+                                <p>You open Paraverse on your phone. You need to submit PTO. Three clicks. Done. You get an instant confirmation, 
+                                not a "we'll review this." Your manager gets a notification and approves it in one click. It's fast.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Paraverse mobile app on home screen<br>
+                                        • Quick actions: Request time off, submit expense, find policy<br>
+                                        • Instant approval on eligible requests (no manual review needed)<br>
+                                        • Push notifications: "Your time off was approved. You're good to go."<br>
+                                        • Ask GENTA questions anytime: "What's our parental leave policy?" Answer in 3 seconds<br>
+                                        • Payroll visible in real-time (no more waiting for paystubs)<br>
+                                        • Reimbursement status tracked (you know when money is coming)<br>
+                                        • Policy search: "Can I work from home?" Instant answer with links to full policy
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You mention to a coworker, "Getting HR stuff done is actually easy now." They nod. "Yeah, it's crazy. 
+                                In my old job, these things took forever. Here? Minutes."</p>
+
+                                <div class="thought-bubble">
+                                    "I love that I don't have to think about HR stuff. It just works. And when I have a question, 
+                                    GENTA knows the answer. I can focus on actual work."
+                                </div>
+
+                                <p>One day, your spouse calls. Their company is asking about dependent coverage for the new baby. 
+                                You don't know the answer. You open Paraverse, ask GENTA about maternity leave and dependent benefits. 
+                                GENTA doesn't just answer—it sends you the full details and offers to connect you with HR if you want to talk about it. 
+                                You're all set.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📱</div>
+                                    <div class="touchpoint-name">Mobile App</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Chat</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">⏰</div>
+                                    <div class="touchpoint-name">Time Off Request</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💸</div>
+                                    <div class="touchpoint-name">Expense Submit</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💰</div>
+                                    <div class="touchpoint-name">Payroll Portal</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📚</div>
+                                    <div class="touchpoint-name">Policy Search</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Time off request is auto-approved if employee has balance and no conflicts</div>
+                    <div class="automation-item">Manager is notified; no manual approval step needed</div>
+                    <div class="automation-item">Calendar is auto-updated and "out of office" status is set</div>
+                    <div class="automation-item">Expense receipt is auto-scanned and categorized using AI</div>
+                    <div class="automation-item">Reimbursement is auto-processed within 48 hours</div>
+                    <div class="automation-item">Payroll data syncs automatically from time tracking system</div>
+                    <div class="automation-item">Paycheck verification is instant (no week-long lag)</div>
+                    <div class="automation-item">GENTA's knowledge base is continuously updated with policies</div>
+                    <div class="automation-item">Policy questions are auto-routed to relevant HR specialty if escalation needed</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">🤖 GENTA (proactive assistance)</div>
+                        <div class="message-content">
+                            "I noticed you've been researching parental leave. Congrats! 🎉 Would you like me to walk you through the process? 
+                            I can also connect you with Sarah in HR if you have specific questions about timing or benefits."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">📧 HR Team (rare, but when needed)</div>
+                        <div class="message-content">
+                            "We saw your parental leave inquiry. We're here to help! Give us a call (or I can call you) to walk through timing, 
+                            benefits, and your return plan. Exciting stuff!"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (random check-in)</div>
+                        <div class="message-content">
+                            "Taking some time off? Perfect. Hope you get good rest. And congrats again on the baby on the way! 
+                            Let's chat when you're back about parental leave timing."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Supported, efficient, and unburdened by administrative friction. 
+                        HR gets out of the way. When they need something, it's instant. When they have a question, the answer is immediate.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "I actually love the HR experience here. Everything is fast and easy. 
+                        GENTA is like having an HR person in my pocket."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😊</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 82%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Satisfaction: 82%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 6: LEARNING & GROWTH -->
+        <div class="stage-container" id="stage-5">
+            <div class="stage-header">
+                <div class="stage-number">Stage 6 of 12</div>
+                <h2 class="stage-title">Learning & Growth</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Developing skills, building expertise</p>
+                <div class="emotion-display">🚀 Inspired, ambitious, confident</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>You're settled in your role, but you don't want to stagnate. You want to grow. 
+                                You want to learn new skills. Maybe someday lead a team. But where do you start? 
+                                What courses are available? Who can mentor me in that area?</p>
+
+                                <div class="thought-bubble">
+                                    "I want to level up my skills. I want to be ready for the next role. 
+                                    But I don't even know what's available or where to start."
+                                </div>
+
+                                <p>You open Paraverse and click on "Growth". GENTA immediately suggests learning paths based on your role, 
+                                your skills, and where people in your field typically grow. You see a pathway: "Advanced Skills in [Your Domain]". 
+                                It's broken into bite-sized modules. You can do them in 15 minutes on your lunch break.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Paraverse learning hub with personalized recommendations<br>
+                                        • Skills assessment: "You're intermediate in [Skill]. Here are next steps."<br>
+                                        • Curated learning library (courses, books, podcasts, videos)<br>
+                                        • Learning budget tracking: "You have $1,500 to spend on development this year"<br>
+                                        • Mentor matching: "People who've mastered [Skill]" with profiles<br>
+                                        • Course completion tracking with achievement badges<br>
+                                        • Certificate programs available<br>
+                                        • GENTA: "Based on your growth plan, I recommend..."
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You find a mentor—someone senior in an area you want to develop. GENTA facilitated the connection. 
+                                You start taking a course on advanced leadership. You're excited because you can see a real path forward.</p>
+
+                                <div class="thought-bubble">
+                                    "The company actually invests in my growth. I can see myself progressing here. 
+                                    This isn't just a job—it's a career."
+                                </div>
+
+                                <p>Your manager notices you're taking courses and brings it up in your 1:1. "I love that you're investing in your growth. 
+                                How can I help? Do you need flexibility in your schedule? Do you want to lead a project that uses these new skills?" 
+                                It's not just personal development—it's connected to real impact.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🎓</div>
+                                    <div class="touchpoint-name">Learning Hub</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👥</div>
+                                    <div class="touchpoint-name">Mentor Match</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📚</div>
+                                    <div class="touchpoint-name">Courses</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💰</div>
+                                    <div class="touchpoint-name">L&D Budget</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Coach</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager Support</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Skills assessment is automatically generated from role and profile</div>
+                    <div class="automation-item">AI analyzes career paths of similar roles to recommend growth trajectories</div>
+                    <div class="automation-item">Mentor matching algorithm finds best matches based on skills, location, availability</div>
+                    <div class="automation-item">Learning recommendations are personalized by role, goals, and learning style</div>
+                    <div class="automation-item">Course completion triggers achievement badges and progress updates</div>
+                    <div class="automation-item">Manager is notified of learning enrollment and given talking points for support</div>
+                    <div class="automation-item">L&D budget is automatically allocated and tracked per employee</div>
+                    <div class="automation-item">GENTA monitors learning gaps and proactively suggests relevant courses</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👥 Your New Mentor (first message)</div>
+                        <div class="message-content">
+                            "Hey! GENTA connected us because we both care about [Skill]. I'm excited to mentor you. 
+                            Let's set up a coffee chat and I'll help you map out a growth plan. Looking forward to working with you!"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (1:1 discussion)</div>
+                        <div class="message-content">
+                            "I see you're taking that [Course] on leadership. That's awesome. Here's what I'm thinking: 
+                            we have this project coming up that would be perfect for you to lead. It'll use exactly what you're learning. 
+                            Want to take it on?"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">🤖 GENTA (proactive suggestion)</div>
+                        <div class="message-content">
+                            "Great job completing that course! 🎉 You've leveled up in [Skill]. 
+                            Next logical step? This certification program. I think you'd crush it. Want me to tell your manager?"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Invested in, developed, ambitious. They can see themselves progressing. 
+                        The company cares about their growth as much as they do.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "I'm becoming better at what I do. The company is supporting my growth. 
+                        I want to stay here and build my career."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😊</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 89%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Engagement: 89%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 7: CAREER DEVELOPMENT & MOBILITY -->
+        <div class="stage-container" id="stage-6">
+            <div class="stage-header">
+                <div class="stage-number">Stage 7 of 12</div>
+                <h2 class="stage-title">Career Development & Internal Mobility</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Ready for the next chapter</p>
+                <div class="emotion-display">📈 Ambitious, ready, excited</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>You've been in your role for 2-3 years. You're crushing it. But you're ready for something new. 
+                                A promotion? A lateral move? A different department? You're not sure what's available, and 
+                                you're not sure if you're "ready."</p>
+
+                                <div class="thought-bubble">
+                                    "Am I ready for the next level? What opportunities exist? Would they even consider me for another role? 
+                                    I don't want to leave the company, but I also don't want to stagnate."
+                                </div>
+
+                                <p>You have a conversation with your manager about where you want to go. She pulls up Paraverse and shows you the career framework. 
+                                "Here's your role. Here are the roles you could move into. Here's what you need to get there." It's transparent. It's clear.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Career framework visualization (your role, adjacent roles, progression paths)<br>
+                                        • Skills readiness assessment: "You're 80% ready for [Role]"<br>
+                                        • Internal job marketplace showing open roles<br>
+                                        • Promotion criteria laid out clearly<br>
+                                        • Salary ranges published (transparent pay)<br>
+                                        • Success stories of internal mobility: "How [Person] moved from X to Y"<br>
+                                        • Conversation templates for career development conversations<br>
+                                        • GENTA: "Based on your skills, you could move into..."
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You see a role open in another department that excites you. You apply internally. 
+                                Unlike external hiring, the process is fast. They know you. They trust you because you've been delivering.</p>
+
+                                <div class="thought-bubble">
+                                    "The company actually makes it easy to move around. They want people to grow internally. 
+                                    They're not going to freak out if I want a different role. They're going to support it."
+                                </div>
+
+                                <p>You get the role. Your new manager is already planning your transition. Your old manager writes you a personal note 
+                                saying how much they valued working with you and that they're excited for your new chapter. It feels good. 
+                                It feels like growth, not abandonment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🗺️</div>
+                                    <div class="touchpoint-name">Career Map</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💼</div>
+                                    <div class="touchpoint-name">Job Board</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📊</div>
+                                    <div class="touchpoint-name">Skills Match</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager Coaching</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💰</div>
+                                    <div class="touchpoint-name">Pay Transparency</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Coach</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Career framework is dynamically generated from organizational structure and progression data</div>
+                    <div class="automation-item">Skills gap analysis automatically identifies what's needed for next role</div>
+                    <div class="automation-item">Internal job matches are automatically notified to employees with relevant skills</div>
+                    <div class="automation-item">Promotion readiness is assessed using performance data, feedback, and growth trajectory</div>
+                    <div class="automation-item">Manager is sent readiness assessment to facilitate career conversation</div>
+                    <div class="automation-item">Internal application process is fast-tracked (hiring managers see top internal talent first)</div>
+                    <div class="automation-item">Pay equity is analyzed and adjustments recommended for promotions</div>
+                    <div class="automation-item">Transition plan is auto-generated (knowledge transfer, timeline, etc.)</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (career conversation)</div>
+                        <div class="message-content">
+                            "Let's talk about where you're heading. You've crushed it here. I think you're ready for the next level. 
+                            What interests you? Leadership? Different domain? Let me show you what's available in the company."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">🤖 GENTA (proactive notification)</div>
+                        <div class="message-content">
+                            "Hey! A role just opened in [Department] that looks like a great fit for you. You're 85% ready for it. 
+                            Want to apply? I can help you prepare your application."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 New Manager (congratulations)</div>
+                        <div class="message-content">
+                            "Welcome to the team! I'm thrilled you're joining us. I've reviewed your work and I'm impressed. 
+                            Let's set up our first 1:1 and talk about your success in this role."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Previous Manager (personal note)</div>
+                        <div class="message-content">
+                            "I wanted to say goodbye properly and say how much I valued working with you. You did amazing work here. 
+                            I'm excited about your new opportunity. Go crush it in your new role!"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Empowered, valued, and clear on their path forward. 
+                        They know the company sees their potential and wants them to grow internally.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "The company wants me to move up internally. They make it easy. 
+                        I can build a real career here, not just have a job. I'm staying."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😄</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 92%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Loyalty: 92%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 8: LIFE EVENTS -->
+        <div class="stage-container" id="stage-7">
+            <div class="stage-header">
+                <div class="stage-number">Stage 8 of 12</div>
+                <h2 class="stage-title">Life Events</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">When life happens, the company shows up</p>
+                <div class="emotion-display">❤️ Supported, cared for, grateful</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>Life events happen. Marriage. Baby on the way. Parent getting older and needing care. 
+                                Health scare. Loss of a loved one. These aren't just personal moments—they affect work too. 
+                                You need support, flexibility, and understanding.</p>
+
+                                <div class="thought-bubble">
+                                    "I'm getting married! I'm having a baby! But also... how does this change my benefits? 
+                                    What time off do I get? How flexible can I be? Will my job be there?"
+                                </div>
+
+                                <p>You take a pregnancy test. You're excited, maybe nervous. Before you even tell your manager, 
+                                you want to know: what's my leave? What benefits are there? Will I have a job when I come back?</p>
+
+                                <p>You open Paraverse. You see a new notification: "Life Events". You click it. 
+                                There's a section for "Expecting a Baby." You click through the guide. It's like having someone 
+                                walk you through everything step-by-step.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See (for Parenthood)</div>
+                                    <div class="experience-text">
+                                        • Maternity/paternity leave policy explained clearly<br>
+                                        • Timeline: "You have 16 weeks paid leave"<br>
+                                        • Flexibility options: "You can return part-time if needed"<br>
+                                        • Childcare benefits: "We offer backup childcare and subsidies"<br>
+                                        • Dependent benefits: "Add baby to health insurance here"<br>
+                                        • Flexible return plan: Work with manager on your transition back<br>
+                                        • Parenting resources: Books, classes, support groups<br>
+                                        • GENTA: "Congratulations! Here's what you need to do..."
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You tell your manager. Instead of panic, they say, "Congratulations! 
+                                Let's figure out a transition plan that works for you. We want to support you through this." 
+                                No stress. No judgment. Just support.</p>
+
+                                <div class="thought-bubble">
+                                    "Wow. The company actually cares about my whole life. This is not just about work. 
+                                    They understand that I'm a whole person with a whole life. That means something to me."
+                                </div>
+
+                                <p>Fast forward to six months before you return. HR reaches out proactively. "Excited for your return! 
+                                Let's talk about what that looks like. Flexible schedule? Remote days? Phased return?" 
+                                You feel prepared, supported, and excited to return.</p>
+
+                                <p style="margin-top: 16px;"><strong>Other Life Events Work the Same Way:</strong> Marriage → benefit updates, name change coordination. 
+                                Loss of a loved one → bereavement leave, counseling support, compassion. 
+                                Aging parent → eldercare resources, flexible scheduling, leave options. 
+                                Health issue → FMLA support, accommodations, counseling, return-to-work planning.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📱</div>
+                                    <div class="touchpoint-name">Life Events Hub</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager Support</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🏥</div>
+                                    <div class="touchpoint-name">Benefits Update</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">⏱️</div>
+                                    <div class="touchpoint-name">Leave Request</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">❤️</div>
+                                    <div class="touchpoint-name">EAP Support</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤖</div>
+                                    <div class="touchpoint-name">GENTA Guide</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Life event is detected (employee indicates engagement, baby expected, etc.)</div>
+                    <div class="automation-item">Applicable benefits and leave policies are automatically identified</div>
+                    <div class="automation-item">Manager is proactively notified with talking points for support conversation</div>
+                    <div class="automation-item">HR case is automatically opened to track support and accommodations</div>
+                    <div class="automation-item">Dependent coverage updates are automatically processed</div>
+                    <div class="automation-item">Leave balance is automatically calculated based on policy and tenure</div>
+                    <div class="automation-item">Return-to-work plan templates are auto-generated</div>
+                    <div class="automation-item">GENTA is trained on this specific employee's life situation and can provide personalized guidance</div>
+                    <div class="automation-item">Compassionate check-ins are scheduled with HR at appropriate intervals</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (when you tell them)</div>
+                        <div class="message-content">
+                            "That's wonderful news! Congratulations. We're so happy for you. Let's figure out how to make this work for you. 
+                            You have all the support you need from us. Seriously, anything you need."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👩‍💼 HR Partner (proactive outreach)</div>
+                        <div class="message-content">
+                            "Congrats on your pregnancy! We want to make sure you're supported. I'm here to walk you through everything: 
+                            maternity leave, benefits updates, flexible work arrangements. Let's set up a time to talk?"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (6 months before return)</div>
+                        <div class="message-content">
+                            "Getting ready to come back! So excited to have you back on the team. 
+                            Let's talk about what makes sense for you. Remote? Part-time? Flexible schedule? Whatever you need."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">❤️ EAP (during bereavement example)</div>
+                        <div class="message-content">
+                            "We're so sorry for your loss. We're here if you need to talk to someone. You have counseling support available. 
+                            Take the time you need. Your job will be here."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Cared for, supported, and valued as a whole person. 
+                        The company isn't just transactional—they genuinely care about their wellbeing.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "The company showed up for me when it mattered. They understand that work is 
+                        part of life, not the whole thing. I'm grateful. I'm loyal. I'm staying."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">❤️</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 95%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Loyalty: 95%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 9: RECOGNITION & MILESTONES -->
+        <div class="stage-container" id="stage-8">
+            <div class="stage-header">
+                <div class="stage-number">Stage 9 of 12</div>
+                <h2 class="stage-title">Recognition & Milestones</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Feeling valued and seen</p>
+                <div class="emotion-display">🏆 Appreciated, valued, motivated</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>It's your 5-year anniversary. Or you just led a huge project to success. Or you helped a colleague do something 
+                                incredible. These moments matter. You want them to be recognized—not for vanity, but because it matters 
+                                to feel seen and valued.</p>
+
+                                <div class="thought-bubble">
+                                    "I just finished something I'm really proud of. I want my work to matter. I want people to know 
+                                    that I contributed something valuable."
+                                </div>
+
+                                <p>You get a notification on your phone from Paraverse. "5-Year Anniversary Today! 🎉" 
+                                Your company did something special. Not cheesy. Not over the top. Just thoughtful.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Milestone milestone notification (1-year, 5-year, etc.)<br>
+                                        • Personalized company video celebrating your contributions<br>
+                                        • Peer recognition platform: Colleagues can give you "kudos"<br>
+                                        • Public recognition: Your win is shared (with your permission)<br>
+                                        • Reward/gift: Something thoughtful, not a mug<br>
+                                        • Bonus or special recognition<br>
+                                        • Leadership acknowledgment: CEO/leader message<br>
+                                        • Team celebration: Team gets bonus or recognition too
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">Your team gets recognized for the project success. Not just you—the team. 
+                                It feels good because you all worked hard together. And it reinforces that this company values collaboration.</p>
+
+                                <div class="thought-bubble">
+                                    "People see my work. They appreciate it. It's not just about the money. It's about feeling valued. 
+                                    And the company actually celebrates wins, not just punishes failures."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🎉</div>
+                                    <div class="touchpoint-name">Milestone Alerts</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👏</div>
+                                    <div class="touchpoint-name">Peer Kudos</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🏆</div>
+                                    <div class="touchpoint-name">Recognition Feed</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💝</div>
+                                    <div class="touchpoint-name">Rewards</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager Shout-out</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📣</div>
+                                    <div class="touchpoint-name">Company Comm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Milestone dates are tracked (anniversaries, achievements, project completions)</div>
+                    <div class="automation-item">Notifications are sent automatically at key milestones</div>
+                    <div class="automation-item">Manager is reminded to acknowledge milestone</div>
+                    <div class="automation-item">Peer recognition is aggregated and highlighted in Paraverse dashboard</div>
+                    <div class="automation-item">Recognition data is analyzed for equity and inclusion (are all employees recognized?)</div>
+                    <div class="automation-item">Rewards catalog is personalized (not one-size-fits-all)</div>
+                    <div class="automation-item">Bonus and recognition payouts are automated</div>
+                    <div class="automation-item">Recognition is rolled up into performance profile for promotions/raises</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (anniversary)</div>
+                        <div class="message-content">
+                            "5 years! Can you believe it? You've been such an important part of this team. 
+                            You've grown so much, and you've made us all better. Thank you for what you bring every day."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👥 Your Team (project success)</div>
+                        <div class="message-content">
+                            "That was an amazing project. You led that perfectly. We couldn't have done it without you. 
+                            The company is giving us all bonuses for this—you deserve every bit of it!"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">🤖 GENTA (peer recognition notification)</div>
+                        <div class="message-content">
+                            "Your colleagues are talking about you! You've received 8 kudos this month for helpfulness and collaboration. 
+                            People appreciate you. Keep it up! 🌟"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Valued, appreciated, and part of something that matters. 
+                        Their work is noticed and celebrated.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "My work matters. People see it. The company values it. 
+                        I'm excited to keep contributing and growing here."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">😄</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 90%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Pride & Motivation: 90%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 10: RESIGNATION -->
+        <div class="stage-container" id="stage-9">
+            <div class="stage-header">
+                <div class="stage-number">Stage 10 of 12</div>
+                <h2 class="stage-title">Resignation</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Leaving well, doors open</p>
+                <div class="emotion-display">🤝 Respectful, grateful, reflective</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>You've been here 6 years. You've grown. You've learned. You've contributed. 
+                                But it's time. A new opportunity. A career shift. Family move. It's bittersweet.</p>
+
+                                <div class="thought-bubble">
+                                    "I'm excited about what's next, but I'm also going to miss this place and these people. 
+                                    I want to leave well. I want to make the transition smooth. I want to stay connected."
+                                </div>
+
+                                <p>You submit your resignation through Paraverse. It's professional, clear, two-week notice. 
+                                You're nervous about how people will react. You've heard horror stories from friends about companies 
+                                making you leave immediately when you resign.</p>
+
+                                <p>But that's not how it goes here. Your manager schedules a meeting with you. They're not angry. 
+                                They're understanding. "We're going to miss you. Let's make this transition great. What do you need from us?"</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Resignation form via Paraverse (confidential, clear)<br>
+                                        • Off-boarding checklist (what you need to do, what they'll do)<br>
+                                        • Knowledge transfer plan (document your work, train replacement)<br>
+                                        • Final paycheck calculation shown immediately<br>
+                                        • Benefits continuation info (COBRA, references, etc.)<br>
+                                        • Exit interview offered (no judgment, genuine interest in feedback)<br>
+                                        • Alumni network enrollment (stay connected)<br>
+                                        • Boomerang option: "We'd love to have you back if you ever want"
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">Your last two weeks are respectful. You're not locked out of systems. 
+                                People want to say goodbye properly. There's a farewell thing (not forced, just people gathering). 
+                                Your manager gives you a thoughtful reference letter.</p>
+
+                                <div class="thought-bubble">
+                                    "They're not bitter. They're not punishing me for leaving. They're treating me with respect. 
+                                    This company is class. I'm going to recommend them to people. I might even come back someday."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📋</div>
+                                    <div class="touchpoint-name">Resign Form</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">✅</div>
+                                    <div class="touchpoint-name">Off-board Plan</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👨‍💼</div>
+                                    <div class="touchpoint-name">Manager</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📊</div>
+                                    <div class="touchpoint-name">Knowledge Transfer</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💰</div>
+                                    <div class="touchpoint-name">Final Paycheck</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👋</div>
+                                    <div class="touchpoint-name">Alumni Portal</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Resignation is flagged as confidential until employee tells manager</div>
+                    <div class="automation-item">Off-boarding workflow is automatically initiated with clear timeline</div>
+                    <div class="automation-item">Knowledge transfer checklist is auto-generated by role</div>
+                    <div class="automation-item">Replacement recruitment process starts automatically</div>
+                    <div class="automation-item">Benefits continuation options are calculated and documented</div>
+                    <div class="automation-item">Final paycheck including accrued PTO is auto-calculated and scheduled</div>
+                    <div class="automation-item">Exit interview request is automatically sent (optional but encouraged)</div>
+                    <div class="automation-item">Equipment return checklist is auto-generated and tracked</div>
+                    <div class="automation-item">Alumni network enrollment is automatic (unless employee opts out)</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (resignation meeting)</div>
+                        <div class="message-content">
+                            "Thank you for the notice and for doing this professionally. We're going to miss you. 
+                            I'm here to make your transition smooth. What do you need from us? Let's make your last weeks great."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👥 Your Team (group message)</div>
+                        <div class="message-content">
+                            "We heard you're moving on. We're so grateful for everything you've brought to this team. 
+                            You've made us all better. Let's do a proper goodbye lunch before you go."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 HR (exit interview)</div>
+                        <div class="message-content">
+                            "We'd love your honest feedback on your experience here. What could we have done better? 
+                            What did we do right? We really want to hear from you. No judgment—just genuine interest."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (last day)</div>
+                        <div class="message-content">
+                            "Thank you for six great years. You've made an impact here. You've grown, you've led, 
+                            you've been a good teammate. I'm honored to write you a strong reference. Go do great things. 
+                            Come back and see us sometime."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Respected, grateful, and positive about their time at the company. 
+                        They leave on good terms with genuine appreciation.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "This company treated me well. I'd come back. I'll recommend them to others. 
+                        They made the exit process smooth and respectful. That's rare. That's class."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">🤝</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 85%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Goodwill: 85%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 11: RETIREMENT -->
+        <div class="stage-container" id="stage-10">
+            <div class="stage-header">
+                <div class="stage-number">Stage 11 of 12</div>
+                <h2 class="stage-title">Retirement</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Celebrating a career well-lived</p>
+                <div class="emotion-display">🎊 Grateful, celebrated, honored</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>30+ years at the company. What started as an entry-level position has become a career. 
+                                Mentored dozens of people. Led major initiatives. Grown with the company. Now it's time to step back, 
+                                rest, enjoy life.</p>
+
+                                <div class="thought-bubble">
+                                    "This company has been a huge part of my life. I'm proud of what I built. 
+                                    I hope people remember what I contributed. I hope I'm not just forgotten on day one of retirement."
+                                </div>
+
+                                <p>The company doesn't let you fade away quietly. They want to celebrate your career. 
+                                It's not a one-time party. It's thoughtful, personal, and meaningful.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Retirement planning resources (financial advisor access, etc.)<br>
+                                        • Pension calculation and explanation (clear, comprehensive)<br>
+                                        • Benefits continuation options laid out clearly<br>
+                                        • Legacy video: Colleagues and mentees share memories and thanks<br>
+                                        • Retirement celebration event: Proper, honoring, authentic<br>
+                                        • Photo/bio in company "Hall of Legacy"<br>
+                                        • Alumni+ status: Lifetime connection, special perks<br>
+                                        • Mentorship opportunity: Stay connected as advisor/mentor
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">At your retirement party, people stand up and talk about how you changed their careers. 
+                                Your CEO speaks. It's not perfunctory—it's genuine. It's clear that you mattered.</p>
+
+                                <div class="thought-bubble">
+                                    "Wow. They really valued what I did. People I mentored are here. I made a real impact. 
+                                    That's what I hope people remember about my time here."
+                                </div>
+
+                                <p>You leave with a pension, a legacy, and the knowledge that you're still part of the company community.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💼</div>
+                                    <div class="touchpoint-name">Retire Planning</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💰</div>
+                                    <div class="touchpoint-name">Pension Setup</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🎉</div>
+                                    <div class="touchpoint-name">Celebration Event</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🎥</div>
+                                    <div class="touchpoint-name">Legacy Video</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👥</div>
+                                    <div class="touchpoint-name">Mentorship</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👋</div>
+                                    <div class="touchpoint-name">Alumni+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Retirement eligibility is tracked and employee is notified proactively</div>
+                    <div class="automation-item">Pension calculations are automatically generated and verified</div>
+                    <div class="automation-item">Retirement date is set and communicated to all relevant systems</div>
+                    <div class="automation-item">Legacy video is auto-created from employee profiles, photos, and colleague messages</div>
+                    <div class="automation-item">Celebration event is auto-scheduled and invitations sent</div>
+                    <div class="automation-item">Benefits continuation is automatically processed</div>
+                    <div class="automation-item">Alumni+ profile is automatically created with lifetime access</div>
+                    <div class="automation-item">Mentorship matching is automated for those who want to stay connected</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your Manager (retirement notification)</div>
+                        <div class="message-content">
+                            "I can't believe the time has come. You've been such an important leader here. 
+                            We're going to miss you, but we're also excited for this next chapter for you. 
+                            Let's talk about making your transition and celebration meaningful."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👥 Company-wide (announcement)</div>
+                        <div class="message-content">
+                            "Please join us in celebrating [Name]'s incredible 30-year career. 
+                            [Name] has shaped this company and mentored countless leaders. 
+                            Retirement celebration: [Date] - All are welcome to share memories and gratitude."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 CEO (at retirement party)</div>
+                        <div class="message-content">
+                            "When I think about the foundation of this company, I think about people like [Name]. 
+                            [Name] didn't just have a job here—[Name] built something. Thank you for your legacy. 
+                            You'll always be part of our story."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👋 HR (Alumni+ invitation)</div>
+                        <div class="message-content">
+                            "Welcome to Alumni+. You now have lifetime access to our alumni community, events, and resources. 
+                            We'd love to have you mentor our rising leaders if you're interested. 
+                            You're always part of our family."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Honored, celebrated, and like their career mattered deeply. 
+                        Retirement isn't an ending—it's a transition to continued connection.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "I'm proud of what I built. This company valued me. 
+                        I'm grateful for 30 years here. I'll stay connected. I want to come back and mentor. 
+                        This is a great legacy."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">❤️</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 93%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Legacy & Fulfillment: 93%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 12: ALUMNI -->
+        <div class="stage-container" id="stage-11">
+            <div class="stage-header">
+                <div class="stage-number">Stage 12 of 12</div>
+                <h2 class="stage-title">Alumni</h2>
+                <p style="color: #6b7280; margin-bottom: 12px;">Forever part of the story</p>
+                <div class="emotion-display">🌟 Connected, proud, ambassador</div>
+            </div>
+
+            <div class="stage-content">
+                <div class="section-divider">
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">👁️ What the Employee Experiences</div>
+                            <div class="pov-content">
+                                <p>You've left the company—whether through resignation, retirement, or a career change. 
+                                But the relationship doesn't end. You're still part of the story. You're part of the community.</p>
+
+                                <div class="thought-bubble">
+                                    "I had a great experience there. I made friends. I grew. I want to stay connected. 
+                                    Maybe I'll come back someday. Maybe I'll help them in other ways."
+                                </div>
+
+                                <p>You get access to the Alumni Portal. It's not just a nice-to-have. It's a real community. 
+                                You can see what's happening at the company. You can attend events. You can mentor rising leaders. 
+                                You can network with other alumni.</p>
+
+                                <div class="experience-section">
+                                    <div class="experience-label">What They See</div>
+                                    <div class="experience-text">
+                                        • Alumni portal with company news and updates<br>
+                                        • Exclusive alumni events (online and in-person)<br>
+                                        • Mentorship opportunities to help current employees<br>
+                                        • Alumni network (find and connect with former colleagues)<br>
+                                        • "Boomerang" job board: Internal opportunities for returning alumni<br>
+                                        • Alumni-only community: LinkedIn group, Slack channel, etc.<br>
+                                        • Continued learning access: Some benefits carry over<br>
+                                        • Special discounts: Partner benefits, company products, etc.
+                                    </div>
+                                </div>
+
+                                <p style="margin-top: 16px;">You mentor two rising leaders. It's fulfilling. You're giving back. 
+                                You're also staying connected to the company and understanding where it's going.</p>
+
+                                <div class="thought-bubble">
+                                    "I love staying connected. It's not creepy or weird. It's a real community. 
+                                    I'm proud to be associated with this company even though I don't work there anymore."
+                                </div>
+
+                                <p>Two years after leaving, a great opportunity opens at the company. You see it on the boomerang board. 
+                                You apply. They fast-track your application because they know you. They're thrilled to have you back. 
+                                You're a boomerang hire—and it happens because they made you feel like you'd always be part of the family.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pov-section">
+                            <div class="pov-title">🤝 Key Touchpoints</div>
+                            <div class="touchpoint-grid">
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🌐</div>
+                                    <div class="touchpoint-name">Alumni Portal</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🎉</div>
+                                    <div class="touchpoint-name">Alumni Events</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">👥</div>
+                                    <div class="touchpoint-name">Mentorship</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">💼</div>
+                                    <div class="touchpoint-name">Boomerang Jobs</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">🤝</div>
+                                    <div class="touchpoint-name">Alumni Network</div>
+                                </div>
+                                <div class="touchpoint-card">
+                                    <div class="touchpoint-icon">📢</div>
+                                    <div class="touchpoint-name">Advocacy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="automation-layer">
+                    <div class="automation-title">⚙️ What Happens Automatically (Behind the Scenes)</div>
+                    <div class="automation-item">Alumni profile is created and maintained automatically</div>
+                    <div class="automation-item">Alumni receives company news digest (customizable frequency)</div>
+                    <div class="automation-item">Boomerang job alerts are sent based on prior experience and skills</div>
+                    <div class="automation-item">Mentorship matches are auto-created when mentee needs someone with alumni's expertise</div>
+                    <div class="automation-item">Alumni network is maintained and grows organically</div>
+                    <div class="automation-item">Company keeps alumni updated on culture, wins, and initiatives</div>
+                    <div class="automation-item">Alumni applications for boomerang roles are prioritized and fast-tracked</div>
+                    <div class="automation-item">Alumni referral program rewards internal and external hiring</div>
+                </div>
+
+                <div class="human-layer">
+                    <div class="human-title">👤 Human Moments That Matter</div>
+                    
+                    <div class="message-box">
+                        <div class="message-from">👋 Alumni Community Manager (welcome)</div>
+                        <div class="message-content">
+                            "Welcome to our Alumni Community! You'll always be part of our story. 
+                            Here you can stay connected, mentor rising leaders, attend events, and explore boomerang opportunities. 
+                            We're grateful for your contribution to our company."
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👥 Alumni in Your City (networking invite)</div>
+                        <div class="message-content">
+                            "Hey! Noticed you're in [City]. We're having an alumni happy hour next month. 
+                            Would be great to reconnect and catch up on what everyone's doing. Let's grab a drink!"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👨‍💼 Your New Mentee (mentorship)</div>
+                        <div class="message-content">
+                            "Hi! I've been matched with you as a mentor. I'm so excited to learn from your experience. 
+                            Would you be open to monthly coffee chats where I can ask for your guidance?"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">💼 Talent Team (boomerang opportunity)</div>
+                        <div class="message-content">
+                            "We have an opportunity in your field that we think would be perfect for you. 
+                            You were great here before, and we think you'd be even better now. Let's talk?"
+                        </div>
+                    </div>
+
+                    <div class="message-box">
+                        <div class="message-from">👥 Friends from Old Team (just checking in)</div>
+                        <div class="message-content">
+                            "Miss having you on the team! Saw in the alumni feed that you did [Achievement]. Congrats! 
+                            Let's grab lunch next time you're in town."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="outcome-section">
+                    <div class="outcome-title">✅ Experience Outcome</div>
+                    <div class="outcome-text">
+                        <strong>The employee feels:</strong> Like they're still part of something meaningful. 
+                        The connection didn't end when they left—it just transformed into something different.
+                    </div>
+                    <div class="outcome-text">
+                        <strong>They're thinking:</strong> "That company has a special culture. They care about people even after they leave. 
+                        I'm an ambassador for them. I tell everyone how great they are. And if the right opportunity comes along, I'd go back in a heartbeat."
+                    </div>
+                    <div class="emotion-meter">
+                        <span style="font-size: 20px;">🌟</span>
+                        <div class="emotion-bar"><div class="emotion-fill" style="width: 88%;"></div></div>
+                        <span style="color: #6b7280; font-size: 13px;">Lifetime Advocacy: 88%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div style="background: white; border-radius: 20px; padding: 40px; margin-top: 60px; text-align: center; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);">
+            <h2 style="font-size: 32px; font-weight: 700; margin-bottom: 20px; color: #1a1a1a;">The Employee Experience Difference</h2>
+            <p style="font-size: 16px; color: #6b7280; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                From day zero to alumni status, every employee experiences:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                <div style="padding: 20px;">
+                    <div style="font-size: 28px; margin-bottom: 12px;">✨</div>
+                    <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Personalization</div>
+                    <div style="color: #6b7280; font-size: 14px;">Every interaction tailored to their role, life stage, and needs</div>
+                </div>
+                <div style="padding: 20px;">
+                    <div style="font-size: 28px; margin-bottom: 12px;">⚡</div>
+                    <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Efficiency</div>
+                    <div style="color: #6b7280; font-size: 14px;">80% of HR requests resolved instantly through automation</div>
+                </div>
+                <div style="padding: 20px;">
+                    <div style="font-size: 28px; margin-bottom: 12px;">❤️</div>
+                    <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Human Touch</div>
+                    <div style="color: #6b7280; font-size: 14px;">Real people showing up when it matters most</div>
+                </div>
+                <div style="padding: 20px;">
+                    <div style="font-size: 28px; margin-bottom: 12px;">🎯</div>
+                    <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Clarity</div>
+                    <div style="color: #6b7280; font-size: 14px;">Transparent policies, expectations, and career paths</div>
+                </div>
+                <div style="padding: 20px;">
+                    <div style="font-size: 28px; margin-bottom: 12px;">🚀</div>
+                    <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Growth</div>
+                    <div style="color: #6b7280; font-size: 14px;">Continuous investment in learning and development</div>
+                </div>
+                <div style="padding: 20px;">
+                    <div style="font-size: 28px; margin-bottom: 12px;">🤝</div>
+                    <div style="font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Belonging</div>
+                    <div style="color: #6b7280; font-size: 14px;">Feeling valued and part of something meaningful</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 40px; text-align: center; margin-top: 80px;">
+        <h3 style="font-size: 28px; font-weight: 700; margin-bottom: 20px;">The Future of Work is Here</h3>
+        <p style="font-size: 16px; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.8;">
+            Paraverse + GENTA + Human Connection = The employee experience your company deserves.
+            From day zero to lifetime advocacy, every moment counts.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; justify-content: center;">
+            <span style="background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 20px; font-size: 13px;">Employee-Centric Design</span>
+            <span style="background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 20px; font-size: 13px;">Seamless Integration</span>
+            <span style="background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 20px; font-size: 13px;">AI + Human</span>
+            <span style="background: rgba(255,255,255,0.15); padding: 8px 16px; border-radius: 20px; font-size: 13px;">Lifetime Value</span>
+        </div>
+    </div>
+
+    <script>
+        function jumpToStage(index) {
+            const stageElements = document.querySelectorAll('[id^="stage-"]');
+            if (stageElements[index]) {
+                stageElements[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                updateActiveButton(index);
+            }
+        }
+
+        function updateActiveButton(index) {
+            document.querySelectorAll('.stage-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+        }
+
+        // Update scroll progress
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+
+            // Update active button based on scroll position
+            const stageElements = document.querySelectorAll('[id^="stage-"]');
+            stageElements.forEach((el, idx) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight / 2) {
+                    updateActiveButton(idx);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
